@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kỉ niệm A1_K63_TH</title>
+  <a class="btn" href="muctieu.html">Mục tiêu dự án</a>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    .message-form {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .message-form input,
+    .message-form textarea {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ff9acb;
+      font-size: 14px;
+    }
+
+    .message-form textarea {
+      height: 40px;
+      resize: none;
+    }
+
+    .message-form button {
+      background: #ff6fae;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #ffe6ef;
+      color: #5a2a3c;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff9acb, #ff6fae);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: #ffd3e4;
+    }
+
+    .hero h2 {
+      font-size: 60px;
+      margin: 0;
+
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin: 10px 0 30px;
+    }
+
+    .btn {
+      background: #ff6fae;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff3f92;
+    }
+
+    .section {
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 20px rgba(255, 105, 180, 0.2);
+    }
+
+    .timeline li {
+      list-style: none;
+      margin: 10px 0;
+      padding: 10px 15px;
+      background: #ffe6ef;
+      border-radius: 15px;
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .photo {
+      background: #ffc1d9;
+      height: 200px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .quote {
+      font-style: italic;
+      margin: 10px 0;
+      padding-left: 15px;
+      border-left: 4px solid #ff6fae;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ff9acb;
+      color: white;
+    }
+  </style>
+</head>
+<script>
+function sendMessage() {
+  let name = document.getElementById("name").value;
+  let msg = document.getElementById("message").value;
+
+  if(name === "" || msg === "") {
+    alert("Nhập đủ tên và lời nhắn nhé!");
+    return;
+  }
+
+  let messages = JSON.parse(localStorage.getItem("messages")) || [];
+  messages.push({ name, msg });
+  localStorage.setItem("messages", JSON.stringify(messages));
+
+  renderMessages();
+
+  document.getElementById("message").value = "";
+}
+
+function renderMessages() {
+  let messages = JSON.parse(localStorage.getItem("messages")) || [];
+  let list = document.getElementById("message-list");
+  list.innerHTML = "";
+
+  messages.forEach(m => {
+    let box = document.createElement("div");
+    box.innerHTML = `<b>${m.name}</b>: ${m.msg}`;
+    list.appendChild(box);
+  });
+}
+
+window.onload = renderMessages;
+</script>
+
+
+</body>
+
+<header>
+  <h1>KỈ NIỆM A1_K63_TH</h1>
+</header>
+
+<section class="hero">
+  <h2>12A1</h2>
+  <p>Tự tin bức phá,vươn đến đỉnh caoooo!!!</p>
+</section>
+
+<section class="section">
+  <div class="card">
+    <h3>⏳ Dòng thời gian</h3>
+    <ul class="timeline">
+      <li>10A1 – Ngày đầu gặp nhau</li>
+      <li>11A1 – Những lần kiểm tra</li>
+      <li>12A1 – Ngày cuối cùng</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>📸 Album ảnh</h3>
+    <div class="album">
+      <img class="photo" src="lop.jpg" alt="Đi học">
+      <img class="photo" src="dichoi.jpg" alt="Đi chơi">
+      <img class="photo" src="vannghe.jpg" alt="Văn nghệ ">
+      <img class="photo" src="thethao.jpg" alt="Thể thao">
+      <img class="photo" src="lop1.jpg" alt="Thể thao">
+      <img class="photo" src="lop2.jpg" alt="Thể thao">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>💌 Quotes kinh điển</h3>
+    <div class="quote">"Không ai thích đi học, nhưng không ai muốn rời xa lớp"</div>
+    <div class="quote">"Sau này gặp lại, mong vẫn gọi nhau bằng tên cũ"</div>
+  </div>
+
+  <div class="message-form">
+  <input id="name" type="text" placeholder="Tên của bạn">
+  <textarea id="message" placeholder="Lời nhắn..."></textarea>
+  <button onclick="sendMessage()">Gửi lời nhắn</button>
+</div>
+
+<div id="message-list"></div>
+
+</section>
+
+<footer>
+  Hoài và Khải gửi tới các bạn 12A1🥰
+</footer>
+
+</body>
+</html>
